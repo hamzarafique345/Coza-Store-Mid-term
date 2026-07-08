@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CozaStore - Product Detail</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span class="top-bar-left">Free shipping for standard order over $100</span>
+            <div class="top-bar-right">
+                <a href="#">Help & FAQs</a>
+                <a href="#">My Account</a>
+                <a href="#">EN</a>
+                <a href="#">USD</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <input type="checkbox" id="hamburger-toggle" class="hamburger-toggle">
+            <div class="logo">
+                <a href="Home.html">COZA STORE</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#"><i class="fa-solid fa-cart-shopping"></i> <span class="badge">2</span></a>
+                <a href="#"><i class="fa-regular fa-heart"></i> <span class="badge">0</span></a>
+            </div>
+
+            <label for="hamburger-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </nav>
+    </header>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="Home.html">Home</a>
+                <span>/</span>
+                <a href="Home.html">Products</a>
+                <span>/</span>
+                <span id="breadcrumbCategory">Product</span>
+            </div>
+
+            <div class="product-detail-content" id="productDetail">
+                <div class="detail-loading">
+                    <div class="spinner"></div>
+                    <p>Loading product...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Women</a></li>
+                        <li><a href="#">Men</a></li>
+                        <li><a href="#">Shoes</a></li>
+                        <li><a href="#">Watches</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get In Touch</h4>
+                    <p>8th floor, 379 Hudson St, New York, NY 10018</p>
+                    <p>(+1) 96 716 6879</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <form>
+                        <input type="email" placeholder="email@example.com">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CozaStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    var id=new URLSearchParams(window.location.search).get('id'),el=document.getElementById('productDetail'),bc=document.getElementById('breadcrumbCategory');
+    if(!id){el.innerHTML='<div class="product-not-found"><h2>No Product Selected</h2><p>Please select a product from the home page.</p><a href="Home.html" class="btn-back">Back to Products</a></div>';}
+    else{fetch('https://fakestoreapi.com/products/'+id).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(p){
+        document.title='CozaStore - '+p.title;bc.textContent=p.category;
+        var stars='',f=Math.floor(p.rating.rate),h=p.rating.rate%1>=0.5;
+        for(var i=0;i<f;i++)stars+='<i class="fa-solid fa-star"></i>';
+        if(h)stars+='<i class="fa-solid fa-star-half-stroke"></i>';
+        for(var j=0;j<5-f-(h?1:0);j++)stars+='<i class="fa-regular fa-star"></i>';
+        el.innerHTML='<div class="product-detail-image"><img src="'+p.image+'" alt="'+p.title+'"></div><div class="product-detail-info"><span class="product-category">'+p.category+'</span><h1>'+p.title+'</h1><div class="product-rating"><div class="stars">'+stars+'</div><span class="rating-count">('+p.rating.count+' reviews)</span></div><div class="product-price">$'+p.price.toFixed(2)+'</div><p class="product-description">'+p.description+'</p><div class="product-actions"><button class="btn-add-cart"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button><button class="btn-wishlist"><i class="fa-regular fa-heart"></i></button></div><a href="Home.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Products</a></div>';
+    }).catch(function(){el.innerHTML='<div class="product-not-found"><h2>Product Not Found</h2><p>The product you are looking for does not exist.</p><a href="Home.html" class="btn-back">Back to Products</a></div>';});}
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CozaStore - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Home.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span class="top-bar-left">Free shipping for standard order over $100</span>
+            <div class="top-bar-right">
+                <a href="#">Help & FAQs</a>
+                <a href="#">My Account</a>
+                <a href="#">EN</a>
+                <a href="#">USD</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <input type="checkbox" id="hamburger-toggle" class="hamburger-toggle">
+            <div class="logo">
+                <a href="Home.html">COZA STORE</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="Home.html" class="active">Home</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#"><i class="fa-solid fa-cart-shopping"></i> <span class="badge">2</span></a>
+                <a href="#"><i class="fa-regular fa-heart"></i> <span class="badge">0</span></a>
+            </div>
+
+            <label for="hamburger-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </nav>
+    </header>
+
+    <!-- Slider -->
+    <section class="slider">
+        <div class="slides">
+            <div class="slide" style="background-image: url('images/slide-01.jpg');">
+                <div class="slide-text">
+                    <span>Women Collection 2018</span>
+                    <h2>NEW SEASON</h2>
+                    <a href="Products.html" class="btn-shop-now">Shop Now</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('images/slide-02.jpg');">
+                <div class="slide-text">
+                    <span>Men New-Season</span>
+                    <h2>JACKETS & COATS</h2>
+                    <a href="Products.html" class="btn-shop-now">Shop Now</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('images/slide-03.jpg');">
+                <div class="slide-text">
+                    <span>Men Collection 2018</span>
+                    <h2>New arrivals</h2>
+                    <a href="Products.html" class="btn-shop-now">Shop Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <div class="banner-grid">
+                <div class="banner-card">
+                    <img src="images/banner-01.jpg" alt="Women">
+                    <div class="banner-overlay">
+                        <h3>Women</h3>
+                        <p>Spring 2018</p>
+                        <a href="Products.html" class="btn-shop">Shop Now</a>
+                    </div>
+                </div>
+                <div class="banner-card">
+                    <img src="images/banner-02.jpg" alt="Men">
+                    <div class="banner-overlay">
+                        <h3>Men</h3>
+                        <p>Spring 2018</p>
+                        <a href="Products.html" class="btn-shop">Shop Now</a>
+                    </div>
+                </div>
+                <div class="banner-card">
+                    <img src="images/banner-03.jpg" alt="Accessories">
+                    <div class="banner-overlay">
+                        <h3>Accessories</h3>
+                        <p>New Trend</p>
+                        <a href="Products.html" class="btn-shop">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="men's clothing">Men</button>
+                <button class="filter-btn" data-filter="women's clothing">Women</button>
+                <button class="filter-btn" data-filter="electronics">Electronics</button>
+                <button class="filter-btn" data-filter="jewelery">Jewelry</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+
+            <div class="view-all">
+                <a href="Products.html" class="btn-view-all">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Women</a></li>
+                        <li><a href="#">Men</a></li>
+                        <li><a href="#">Shoes</a></li>
+                        <li><a href="#">Watches</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get In Touch</h4>
+                    <p>8th floor, 379 Hudson St, New York, NY 10018</p>
+                    <p>(+1) 96 716 6879</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <form>
+                        <input type="email" placeholder="email@example.com">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CozaStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Slider auto-slide
+    (function(){
+        var s=document.querySelector('.slides'),n=s.children.length,c=0;
+        setInterval(function(){c=(c+1)%n;s.style.transform='translateX(-'+(c*100/n)+'%';},4000);
+    })();
+
+    // API Products
+    var allProducts=[],grid=document.getElementById('productGrid');
+    fetch('https://fakestoreapi.com/products').then(function(r){return r.json()}).then(function(p){
+        allProducts=p;show(p);
+    }).catch(function(){grid.innerHTML='<p class="error-message">Failed to load products.</p>';});
+
+    function show(products){
+        grid.innerHTML='';
+        products.forEach(function(p){
+            grid.innerHTML+='<div class="product-card" data-category="'+p.category+'"><div class="product-img"><img src="'+p.image+'" alt="'+p.title+'"><div class="product-overlay"><a href="product.html?id='+p.id+'" class="overlay-btn"><i class="fa-solid fa-eye"></i></a><a href="#" class="overlay-btn"><i class="fa-solid fa-heart"></i></a><a href="#" class="overlay-btn"><i class="fa-solid fa-cart-shopping"></i></a></div></div><div class="product-info"><h4>'+p.title.substring(0,30)+'...</h4><p class="price">$'+p.price.toFixed(2)+'</p></div></div>';
+        });
+    }
+
+    // Filter
+    document.querySelectorAll('.filter-btn').forEach(function(b){
+        b.addEventListener('click',function(){
+            document.querySelectorAll('.filter-btn').forEach(function(x){x.classList.remove('active')});
+            this.classList.add('active');
+            var f=this.getAttribute('data-filter');
+            show(f==='all'?allProducts:allProducts.filter(function(p){return p.category===f}));
+        });
+    });
+    </script>
+</body>
+</html>
